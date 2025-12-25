@@ -20,6 +20,13 @@ export const likeRestaurant = async (req, res) => {
   res.json({ message: "Like thành công" });
 };
 
+export const unlikeRestaurant = async (req, res) => {
+  const { user_id, res_id } = req.body;
+
+  await like_res.destroy({ where: { user_id, res_id } });
+  res.json({ message: "Unlike thành công" });
+};
+
 export const getLikeByRestaurant = async (req, res) => {
   res.json(
     await like_res.findAll({
